@@ -176,12 +176,12 @@ final class UrlGenerator implements UrlGeneratorInterface
      */
     public function setDefaultArgument(string $name, $value): void
     {
-        if (!is_scalar($value) && !$value instanceof Stringable && $value !== null) {
-            throw new InvalidArgumentException('Default should be either scalar value or an instance of \Stringable.');
-        }
         if ($value === null) {
             unset($this->defaultArguments[$name]);
             return;
+        }
+        if (!is_scalar($value) && !$value instanceof Stringable) {
+            throw new InvalidArgumentException('Default should be either scalar value or an instance of \Stringable.');
         }
         $this->defaultArguments[$name] = (string) $value;
     }

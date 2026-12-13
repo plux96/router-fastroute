@@ -1,8 +1,10 @@
 # Yii Router FastRoute Adapter Change Log
 
-## 4.0.4 under development
+## 5.0.0 under development
 
-- Chg #168: Remove default argument when `null` is passed to `UrlGenerator::setDefaultArgument()` or as argument value to `UrlGenerator::generate()` (@plux96)
+- Chg #168: Remove default argument when `null` is passed to `UrlGenerator::setDefaultArgument()` or as argument value
+  to `UrlGenerator::generate()`. To keep using a default argument in `generate()`, omit the key instead of passing
+  `null` (@plux96)
 
 ## 4.0.3 December 13, 2025
 
