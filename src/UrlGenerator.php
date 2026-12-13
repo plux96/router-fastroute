@@ -133,9 +133,6 @@ final class UrlGenerator implements UrlGeneratorInterface
         return $uri === null ? $url : $this->generateAbsoluteFromLastMatchedRequest($url, $uri, $scheme);
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function generateFromCurrent(
         array $replacedArguments,
         array $queryParameters = [],
@@ -169,11 +166,6 @@ final class UrlGenerator implements UrlGeneratorInterface
         );
     }
 
-    /**
-     * Pass `null` as value to remove previously set default argument.
-     *
-     * @psalm-param null|object|scalar $value
-     */
     public function setDefaultArgument(string $name, $value): void
     {
         if ($value === null) {
