@@ -5,6 +5,7 @@
 - Chg #168: Remove default argument when `null` is passed to `UrlGenerator::setDefaultArgument()` or as argument value
   to `UrlGenerator::generate()`. To keep using a default argument in `generate()`, omit the key instead of passing
   `null` (@plux96)
+- Chg #175: Bump minimal `yiisoft/router` version to `^4.1` (@vjik)
 
 ## 4.0.3 December 13, 2025
 
