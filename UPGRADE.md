@@ -13,8 +13,12 @@ application when you upgrade the package from one version to another.
   the name instead of casting it to an empty string. To store an empty string default, pass `''` explicitly:
   `$urlGenerator->setDefaultArgument('locale', '')`.
 - Passing `null` as an argument value to `UrlGenerator::generate()`, `generateAbsolute()` or `generateFromCurrent()`
-  now suppresses the default argument for this call only. To keep using the default argument, omit the key instead
-  of passing `null`: `$urlGenerator->generate('home')` instead of `$urlGenerator->generate('home', ['locale' => null])`.
+  now suppresses the default for this call only.
+  - For `generate()` and `generateAbsolute()`, omit the key to use the default. For example, use
+    `$urlGenerator->generate('home')` instead of `$urlGenerator->generate('home', ['locale' => null])`.
+  - For `generateFromCurrent()`, omitting the key keeps the current route's value if it has one.
+    To use the default in that case, pass its value explicitly, for example
+    `$urlGenerator->generateFromCurrent(['locale' => 'uz'])` if the default is `uz`.
 - Suppressing a default argument that corresponds to a required route placeholder makes URL generation fail with
   `RuntimeException` since there is no value to substitute the placeholder with. Pass an explicit argument value
   instead of `null`.
